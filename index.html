@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0756b5">
+<title>GIRO NEWS - Portal de Notícias</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f4fa;color:#17243a;font-family:Arial,sans-serif}
+header{background:linear-gradient(120deg,#061e42,#0878d5);color:white;padding:22px 5%}
+.logo{font-size:34px;font-weight:900}
+.logo span{color:#75d2ff}
+header p{letter-spacing:3px;font-size:11px}
+.search{display:flex;gap:8px;margin-top:17px}
+input{flex:1;min-width:0;padding:13px;border:0;border-radius:8px;font-size:16px}
+button{border:0;border-radius:8px;padding:11px 14px;font-weight:bold;cursor:pointer}
+.search button{background:#ffcf35}
+.tools{display:flex;gap:8px;margin-top:12px}
+.tools button{background:#ffffff25;color:white}
+nav{display:flex;gap:8px;padding:12px;background:white;overflow-x:auto}
+nav button{white-space:nowrap;background:#edf2fa;color:#17243a}
+nav button.active{background:#0756b5;color:white}
+main{max-width:1100px;margin:25px auto;padding:0 14px}
+.hero{border-radius:14px;overflow:hidden;position:relative;background:#062d60;color:white}
+.hero img{width:100%;height:280px;object-fit:cover;opacity:.65}
+.hero div{padding:18px}
+.hero button{background:#ffcf35}
+h2{margin-top:28px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 3px 12px #0001;display:flex;flex-direction:column}
+.card img{width:100%;height:175px;object-fit:cover}
+.content{padding:15px;display:flex;flex-direction:column;flex:1}
+.tag{font-size:11px;color:#0756b5;font-weight:bold}
+.card h3{line-height:1.4;font-size:17px}
+.card p{font-size:13px;color:#66758a;line-height:1.5}
+.card a{display:inline-block;background:#0756b5;color:white;text-decoration:none;padding:10px;border-radius:7px;text-align:center;margin-top:auto}
+.card button{background:#edf2fa;margin-top:8px}
+.sources{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.source{background:white;padding:17px;border-radius:10px}
+.source a{color:#0756b5;font-weight:bold;text-decoration:none}
+footer{background:#082d58;color:white;text-align:center;padding:28px;margin-top:40px}
+#empty{display:none;text-align:center;padding:20px}
+body.dark{background:#101927;color:white}
+body.dark nav,body.dark .card,body.dark .source{background:#1d2a3b;color:white}
+body.dark input{background:#1d2a3b;color:white}
+body.dark .card p{color:#c1cad7}
+@media(max-width:750px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.hero img{height:190px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">GIRO <span>NEWS</span></div>
+<p>INFORMAÇÃO EM MOVIMENTO</p>
+<div class="search">
+<input id="search" placeholder="Pesquisar notícias...">
+<button id="searchBtn">BUSCAR</button>
+</div>
+<div class="tools">
+<button id="theme">🌙 Tema</button>
+<button id="clear">✕ Limpar busca</button>
+</div>
+</header>
+
+<nav id="nav">
+<button class="active" data-cat="Todas">🌐 Todas</button>
+<button data-cat="Brasil">🇧🇷 Brasil</button>
+<button data-cat="Mundo">🌎 Mundo</button>
+<button data-cat="Tecnologia">💻 Tecnologia</button>
+<button data-cat="Esportes">⚽ Esportes</button>
+<button data-cat="Economia">💰 Economia</button>
+<button data-cat="Política">🏛️ Política</button>
+<button data-cat="Favoritos">⭐ Favoritos</button>
+</nav>
+
+<main>
+<section class="hero">
+<img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1400&q=85" alt="Jornal e notícias">
+<div>
+<h1>O mundo acontece. Você fica sabendo.</h1>
+<p>Seu portal de informação, notícias e atualidades.</p>
+<button onclick="searchNews('últimas notícias Brasil e mundo')">VER ÚLTIMAS NOTÍCIAS ↗</button>
+</div>
+</section>
+
+<h2 id="heading">📰 Destaques</h2>
+<section class="grid" id="grid"></section>
+<p id="empty">Nenhum resultado encontrado.</p>
+
+<h2>📡 Fontes de notícias</h2>
+<section class="sources">
+<div class="source"><h3>Agência Brasil</h3><p>Notícias nacionais e serviço público.</p><a href="https://agenciabrasil.ebc.com.br/" target="_blank">Acessar ↗</a></div>
+<div class="source"><h3>BBC News Brasil</h3><p>Brasil e notícias internacionais.</p><a href="https://www.bbc.com/portuguese" target="_blank">Acessar ↗</a></div>
+<div class="source"><h3>Estadão</h3><p>Política, economia e atualidades.</p><a href="https://www.estadao.com.br/" target="_blank">Acessar ↗</a></div>
+<div class="source"><h3>Nexo Jornal</h3><p>Contexto e análises.</p><a href="https://www.nexojornal.com.br/" target="_blank">Acessar ↗</a></div>
+<div class="source"><h3>UOL Notícias</h3><p>Notícias do Brasil e do mundo.</p><a href="https://noticias.uol.com.br/" target="_blank">Acessar ↗</a></div>
+<div class="source"><h3>Deutsche Welle</h3><p>Cobertura internacional.</p><a href="https://www.dw.com/pt-br/" target="_blank">Acessar ↗</a></div>
+<div class="source"><h3>Reuters</h3><p>Agência internacional.</p><a href="https://www.reuters.com/world/" target="_blank">Acessar ↗</a></div>
+<div class="source"><h3>Agência Pública</h3><p>Jornalismo investigativo.</p><a href="https://apublica.org/" target="_blank">Acessar ↗</a></div>
+<div class="source"><h3>Brasil de Fato</h3><p>Sociedade e política.</p><a href="https://www.brasildefato.com.br/" target="_blank">Acessar ↗</a></div>
+<div class="source"><h3>France 24</h3><p>Notícias internacionais.</p><a href="https://www.france24.com/pt/" target="_blank">Acessar ↗</a></div>
+</section>
+</main>
+
+<footer>
+<div class="logo">GIRO <span>NEWS</span></div>
+<p>Informação em movimento.</p>
+<p>As notícias e imagens pertencem às respectivas fontes.</p>
+<p>© 2026 GIRO NEWS</p>
+</footer>
+
+<script>
+const fotos={
+Brasil:"https://images.unsplash.com/photo-1544986581-efac024faf62?auto=format&fit=crop&w=900&q=80",
+Mundo:"https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=900&q=80",
+Tecnologia:"https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80",
+Esportes:"https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=900&q=80",
+Economia:"https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=900&q=80",
+Política:"https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=900&q=80"
+};
+
+const noticias=[
+{cat:"Brasil",titulo:"Acompanhe as principais notícias do Brasil",desc:"Política, sociedade, educação e acontecimentos nacionais.",fonte:"Agência Brasil",url:"https://agenciabrasil.ebc.com.br/"},
+{cat:"Mundo",titulo:"As notícias que movimentam o mundo",desc:"Acompanhe os acontecimentos internacionais.",fonte:"BBC News Brasil",url:"https://www.bbc.com/portuguese"},
+{cat:"Tecnologia",titulo:"Novidades do universo da tecnologia",desc:"Inteligência artificial, ciência, inovação e internet.",fonte:"TecMundo",url:"https://www.tecmundo.com.br/"},
+{cat:"Esportes",titulo:"Tudo sobre o mundo dos esportes",desc:"Futebol, competições, clubes e resultados.",fonte:"ge",url:"https://ge.globo.com/"},
+{cat:"Economia",titulo:"Economia, mercado e negócios",desc:"Acompanhe indicadores, empresas e mercado financeiro.",fonte:"Estadão",url:"https://www.estadao.com.br/economia/"},
+{cat:"Política",titulo:"Política brasileira em destaque",desc:"Governo, Congresso e decisões políticas.",fonte:"Agência Pública",url:"https://apublica.org/"},
+{cat:"Brasil",titulo:"Reportagens e jornalismo investigativo",desc:"Histórias e investigações de interesse público.",fonte:"Agência Pública",url:"https://apublica.org/"},
+{cat:"Mundo",titulo:"Cobertura internacional e análises",desc:"Acompanhe notícias de vários países.",fonte:"Deutsche Welle",url:"https://www.dw.com/pt-br/"},
+{cat:"Economia",titulo:"Notícias de negócios e finanças",desc:"Empresas, investimentos e economia global.",fonte:"Reuters",url:"https://www.reuters.com/world/"},
+{cat:"Tecnologia",titulo:"Ciência e descobertas",desc:"Pesquisas e avanços que transformam o mundo.",fonte:"BBC",url:"https://www.bbc.com/portuguese"}
+];
+
+let favorites=[];
+try{favorites=JSON.parse(localStorage.getItem("giroFavorites")||"[]")}catch(e){}
+let cat="Todas",term="";
+
+function render(){
+const area=document.getElementById("grid");
+area.innerHTML="";
+let lista=cat==="Favoritos"?favorites:noticias;
+lista=lista.filter(n=>(cat==="Todas"||cat==="Favoritos"||n.cat===cat)&&
+(n.titulo+" "+n.desc+" "+n.fonte).toLowerCase().includes(term));
+document.getElementById("empty").style.display=lista.length?"none":"block";
+lista.forEach(n=>{
+const article=document.createElement("article");
+article.className="card";
+const img=document.createElement("img");
+img.src=fotos[n.cat]||fotos.Brasil;
+img.alt="Foto ilustrativa: "+n.cat;
+img.loading="lazy";
+img.onerror=()=>img.style.display="none";
+const content=document.createElement("div");
+content.className="content";
+const tag=document.createElement("small");
+tag.className="tag";
+tag.textContent=n.cat.toUpperCase()+" • "+n.fonte;
+const h=document.createElement("h3");
+h.textContent=n.titulo;
+const p=document.createElement("p");
+p.textContent=n.desc;
+const a=document.createElement("a");
+a.href=n.url;
+a.target="_blank";
+a.rel="noopener";
+a.textContent="LER NA FONTE ↗";
+const f=document.createElement("button");
+f.textContent=favorites.some(x=>x.titulo===n.titulo)?"⭐ Favoritado":"☆ Favoritar";
+f.onclick=()=>{
+if(favorites.some(x=>x.titulo===n.titulo)){
+favorites=favorites.filter(x=>x.titulo!==n.titulo);
+}else favorites.push(n);
+localStorage.setItem("giroFavorites",JSON.stringify(favorites));
+render();
+};
+content.append(tag,h,p,a,f);
+article.append(img,content);
+area.append(article);
+});
+document.getElementById("heading").textContent=cat==="Todas"?"📰 Destaques":"📰 "+cat;
+}
+
+document.getElementById("nav").onclick=e=>{
+const b=e.target.closest("button[data-cat]");
+if(!b)return;
+cat=b.dataset.cat;
+document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+b.classList.add("active");
+render();
+};
+
+function buscar(){
+term=document.getElementById("search").value.trim().toLowerCase();
+render();
+}
+document.getElementById("searchBtn").onclick=buscar;
+document.getElementById("search").onkeydown=e=>{if(e.key==="Enter")buscar()};
+document.getElementById("clear").onclick=()=>{
+document.getElementById("search").value="";
+term="";
+render();
+};
+document.getElementById("theme").onclick=()=>{
+document.body.classList.toggle("dark");
+document.getElementById("theme").textContent=document.body.classList.contains("dark")?"☀️ Claro":"🌙 Tema";
+};
+function searchNews(q){
+window.open("https://www.google.com/search?tbm=nws&q="+encodeURIComponent(q)," _blank");
+}
+render();
+</script>
+</body>
+</html>
